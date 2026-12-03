@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Mini App</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101114;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #999;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .card {
+            background: #1c1e24;
+            border: 1px solid #292c35;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .status {
+            color: #4ade80;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Добро пожаловать!</h1>
+
+        <p class="description" id="username">
+            Рады видеть тебя в нашем приложении.
+        </p>
+
+        <div class="card">
+            <h2>Мой профиль</h2>
+            <p>Пользователь: <span id="name">Гость</span></p>
+        </div>
+
+        <div class="card">
+            <h2>Статус доступа</h2>
+            <p class="status">● Активен</p>
+        </div>
+
+        <div class="card">
+            <h2>Приложение</h2>
+            <p>Здесь скоро появятся новые функции!</p>
+        </div>
+
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+
+        tg.ready();
+        tg.expand();
+
+        const user = tg.initDataUnsafe?.user;
+
+        if (user) {
+            document.getElementById("name").textContent =
+                user.first_name;
+
+            document.getElementById("username").textContent =
+                "Привет, " + user.first_name + "!";
+        }
+    </script>
+
+</body>
+</html>
